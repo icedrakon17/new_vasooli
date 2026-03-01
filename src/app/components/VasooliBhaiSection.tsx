@@ -25,7 +25,7 @@ export default function VasooliBhaiSection() {
     const currentMeme = memes[currentMemeIndex];
 
     return (
-        <section className="relative w-full min-h-screen bg-[#000000] flex items-center justify-center py-24 md:py-32 overflow-hidden border-t-0">
+        <section className="relative w-full min-h-screen bg-[#030303] flex items-center justify-center py-24 md:py-32 overflow-hidden border-t-0">
 
             {/* Cyber Grid Background */}
             <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:60px_60px] pointer-events-none" />
@@ -40,18 +40,18 @@ export default function VasooliBhaiSection() {
                     viewport={{ once: true, margin: "-100px" }}
                     className="flex flex-col items-start"
                 >
-                    <div className="mb-6 inline-block bg-[#22c55e]/10 text-[#22c55e] border border-[#22c55e]/30 text-xs font-mono font-bold uppercase tracking-widest px-4 py-2 rounded-full">
+                    <div className="mb-6 inline-block bg-[#ccff00]/10 text-[#ccff00] border border-[#ccff00]/30 text-xs font-mono font-bold uppercase tracking-widest px-4 py-2 rounded-full">
                         {"// VASOOLI_PROTOCOL_V1"}
                     </div>
 
                     <h2 className="text-5xl md:text-7xl font-black tracking-tighter uppercase leading-[0.9] mb-6 text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.1)]">
                         Collect with <br />
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#22c55e] to-[#ccff00] drop-shadow-[0_0_20px_rgba(34,197,94,0.3)]">
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ccff00] to-[#00ff66] drop-shadow-[0_0_20px_rgba(204,255,0,0.3)]">
                             Chaos.
                         </span>
                     </h2>
 
-                    <p className="text-xl text-white/60 tracking-tight max-w-md font-medium leading-relaxed mb-10 border-l-2 border-white/20 pl-4">
+                    <p className="text-xl text-[#a1a1aa] tracking-tight max-w-md font-medium leading-relaxed mb-10 border-l-2 border-[#ccff00]/20 pl-4">
                         Turn micro-debts into a Bollywood comedy scene. We know your friends &quot;forgot&quot; to split the bill. Automate the recovery process.
                     </p>
 
@@ -60,12 +60,12 @@ export default function VasooliBhaiSection() {
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                         onClick={() => router.push('/vasooli')}
-                        className="relative group overflow-hidden rounded-full bg-white text-black px-10 py-4 font-black uppercase tracking-widest text-lg shadow-[0_0_40px_rgba(255,255,255,0.1)] transition-all hover:shadow-[0_0_60px_rgba(34,197,94,0.3)]"
+                        className="relative group overflow-hidden rounded-full bg-white text-black px-10 py-4 font-black uppercase tracking-widest text-lg shadow-[0_0_40px_rgba(204,255,0,0.1)] transition-all hover:shadow-[0_0_60px_rgba(204,255,0,0.3)] hover:border-[#ccff00]"
                     >
                         <span className="relative z-10 group-hover:text-black transition-colors">
                             Sign in to Unleash →
                         </span>
-                        <div className="absolute inset-0 h-full w-full scale-0 rounded-full bg-[#22c55e] transition-all duration-300 group-hover:scale-100 group-hover:rounded-full"></div>
+                        <div className="absolute inset-0 h-full w-full scale-0 rounded-full bg-[#ccff00] transition-all duration-300 group-hover:scale-100 group-hover:rounded-full"></div>
                     </motion.button>
                 </motion.div>
 
@@ -84,16 +84,16 @@ export default function VasooliBhaiSection() {
                         className="relative w-full h-full"
                     >
                         {/* Glowing Backdrop */}
-                        <div className="absolute -inset-4 bg-[#22c55e]/10 rounded-[3rem] blur-3xl pointer-events-none" />
+                        <div className="absolute -inset-4 bg-[#ccff00]/10 rounded-[3rem] blur-3xl pointer-events-none" />
 
                         {/* Glassmorphic Phone Frame (Bezel-less Slab) */}
-                        <div className="relative bg-[#0b141a]/60 backdrop-blur-2xl border border-white/10 rounded-[2.5rem] flex flex-col h-[600px] z-10 overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.5)]">
+                        <div className="relative bg-white/[0.02] backdrop-blur-3xl border border-white/5 rounded-[2.5rem] flex flex-col h-[600px] z-10 overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.5)]">
 
                             {/* Header */}
-                            <div className="border-b border-white/5 px-4 py-4 flex items-center justify-between bg-[#202c33]/40 backdrop-blur-md">
+                            <div className="border-b border-white/5 px-4 py-4 flex items-center justify-between bg-white/[0.01] backdrop-blur-md">
                                 <div className="flex items-center gap-3">
-                                    <div className="w-10 h-10 bg-gradient-to-br from-[#22c55e] to-green-800 rounded-full flex items-center justify-center shadow-[0_0_15px_rgba(34,197,94,0.4)]">
-                                        <span className="text-white font-black text-xl">V</span>
+                                    <div className="w-10 h-10 bg-gradient-to-br from-[#ccff00] to-[#00ff66] rounded-full flex items-center justify-center shadow-[0_0_15px_rgba(204,255,0,0.4)]">
+                                        <span className="text-black font-black text-xl">V</span>
                                     </div>
                                     <div className="overflow-hidden h-[18px]">
                                         {/* Masking Container for Title Swap */}
@@ -109,7 +109,7 @@ export default function VasooliBhaiSection() {
                                                 {currentMeme.name}
                                             </motion.h3>
                                         </AnimatePresence>
-                                        <p className="text-[11px] text-[#22c55e] mt-1 font-medium">typing threat...</p>
+                                        <p className="text-[11px] text-[#ccff00] mt-1 font-medium">typing threat...</p>
                                     </div>
                                 </div>
                             </div>
@@ -120,7 +120,7 @@ export default function VasooliBhaiSection() {
                                 <motion.div
                                     initial={{ opacity: 0, scale: 0.9, x: 20 }}
                                     animate={{ opacity: 1, scale: 1, x: 0 }}
-                                    className="self-end max-w-[85%] bg-[#005c4b] text-[#e9edef] rounded-2xl rounded-tr-sm px-4 py-2 relative z-10 shadow-md border border-white/5"
+                                    className="self-end max-w-[85%] bg-white/[0.1] text-white rounded-2xl rounded-tr-sm px-4 py-2 relative z-10 shadow-md border border-white/5 backdrop-blur-md"
                                 >
                                     <p className="text-[14px] leading-snug font-medium">Bhai tu itna kyu piche pada hai 500 ke liye? 😭</p>
                                 </motion.div>
@@ -133,7 +133,7 @@ export default function VasooliBhaiSection() {
                                         animate={{ opacity: 1, scale: 1, y: 0 }}
                                         exit={{ opacity: 0, scale: 0.95, filter: "blur(5px)" }}
                                         transition={{ type: "spring", stiffness: 300, damping: 25 }}
-                                        className="self-start relative w-[90%] bg-[#202c33]/80 backdrop-blur-md text-[#e9edef] rounded-2xl rounded-tl-sm p-2 z-10 shadow-lg border border-white/5"
+                                        className="self-start relative w-[90%] bg-[#ccff00]/10 backdrop-blur-3xl text-white rounded-2xl rounded-tl-sm p-2 z-10 shadow-lg border border-[#ccff00]/20"
                                     >
                                         <div className="relative w-full aspect-square rounded-xl overflow-hidden bg-black mb-2 border border-white/5">
                                             <Image
@@ -152,8 +152,8 @@ export default function VasooliBhaiSection() {
                             </div>
 
                             {/* Input Area */}
-                            <div className="px-4 py-3 flex items-center gap-2 border-t border-white/5 bg-[#202c33]/40 backdrop-blur-md">
-                                <div className="flex-1 bg-[#2a3942]/60 border border-white/5 rounded-full px-4 py-2.5 text-white/40 text-sm font-medium">
+                            <div className="px-4 py-3 flex items-center gap-2 border-t border-white/5 bg-white/[0.01] backdrop-blur-md">
+                                <div className="flex-1 bg-white/[0.05] border border-white/5 rounded-full px-4 py-2.5 text-white/40 text-sm font-medium">
                                     Message...
                                 </div>
                             </div>
