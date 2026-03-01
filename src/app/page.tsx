@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Navbar from "./components/Navbar";
+import ScrollHook from "./components/ScrollHook";
 import VasooliBhaiSection from "./components/VasooliBhaiSection";
 
 export default function Home() {
@@ -11,55 +12,41 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen bg-black text-white font-[family-name:var(--font-geist-sans)] selection:bg-[#22c55e] selection:text-black m-0 p-0 w-full relative overflow-x-hidden">
+    <main className="min-h-screen bg-[#000000] text-[#a1a1aa] font-[family-name:var(--font-geist-sans)] selection:bg-[#22c55e] selection:text-black m-0 p-0 w-full relative overflow-x-hidden">
 
       {/* Global Navigation */}
       <Navbar />
 
       {/* 
         ====================================================================
-        HERO SECTION
+        THE CRED-STYLE HOOK (400vh Sequence)
         ====================================================================
       */}
-      <section className="relative w-full min-h-screen flex items-center justify-center pt-24 pb-12 px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          viewport={{ once: true }}
-          className="text-center relative z-10 w-full max-w-7xl flex flex-col items-center justify-center mix-blend-difference"
-        >
-          <h1 className="text-[12vw] leading-[0.85] font-black tracking-tighter uppercase text-white hover:text-outline-green transition-all duration-300 relative z-20 mix-blend-exclusion">
-            ESCAPE THE
-            <br />
-            <span className="text-[#22c55e] block -mt-[2%]">MATRIX.</span>
-          </h1>
-          <h1 className="text-[12vw] leading-[0.85] font-black tracking-tighter uppercase text-white mt-[5cqw] lg:-mt-10 lg:ml-[10%] drop-shadow-[10px_10px_0_rgba(34,197,94,1)]">
-            ENTER
-            <br />
-            ALMMATIX.
-          </h1>
-        </motion.div>
-      </section>
+      <ScrollHook />
 
       {/* 
         ====================================================================
-        THE ECOSYSTEM GRID
+        THE ECOSYSTEM BENTO GRID
         ====================================================================
       */}
-      <section id="our-product" className="relative w-full min-h-screen flex items-center justify-center py-24 px-6 bg-black z-10 border-t-4 border-white">
-        <div className="max-w-7xl w-full mx-auto">
+      <section id="our-product" className="relative w-full min-h-screen flex items-center justify-center py-24 px-6 bg-black z-10 border-t border-white/[0.05]">
+        {/* Deep Radial Glow for Bento Grid Background */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_0%,_rgba(34,197,94,0.03)_0%,_transparent_100%)] pointer-events-none" />
+
+        <div className="max-w-7xl w-full mx-auto relative z-10">
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6 }}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
             viewport={{ once: true, margin: "-100px" }}
-            className="mb-16"
+            className="mb-16 text-center"
           >
-            <h2 className="text-6xl md:text-8xl font-black tracking-tighter uppercase text-white">
-              <span className="bg-black text-white px-2 py-1 inline-block border-4 border-white mb-2 shadow-[8px_8px_0_0_#22c55e]">THE</span>
-              <br />ECOSYSTEM
+            <h2 className="text-4xl md:text-6xl font-black tracking-tight uppercase text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.1)]">
+              THE ECOSYSTEM
             </h2>
+            <p className="mt-4 text-xl tracking-widest uppercase font-mono text-[#a1a1aa]">
+              Peer-to-peer / Debt Collection
+            </p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
@@ -68,58 +55,81 @@ export default function Home() {
               href="https://doitforme.in"
               target="_blank"
               rel="noopener noreferrer"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              whileHover={{ scale: 1.02 }}
+              transition={{ duration: 0.5 }}
               viewport={{ once: true }}
-              className="group md:col-span-8 bg-black border-4 border-white p-8 md:p-12 relative flex flex-col justify-between min-h-[500px] transition-all duration-300 hover:-translate-y-2 hover:-translate-x-2 shadow-[8px_8px_0_0_rgba(255,255,255,1)] hover:shadow-[16px_16px_0_0_#22c55e]"
+              className="group md:col-span-8 bg-white/[0.02] backdrop-blur-xl border border-white/[0.05] rounded-3xl p-8 md:p-12 relative flex flex-col justify-between min-h-[500px] overflow-hidden transition-all duration-500 shadow-[0_0_0_rgba(255,255,255,0)] hover:shadow-[0_20px_60px_rgba(255,255,255,0.05)] hover:border-white/[0.1]"
             >
-              <div className="flex justify-between items-start mb-8">
-                <div className="bg-[#22c55e] text-black text-xs md:text-sm font-black uppercase tracking-tighter px-4 py-2 border-2 border-black inline-block">
-                  #01 / THE HERO
+              {/* Inner ambient glow on hover */}
+              <div className="absolute inset-0 bg-gradient-to-br from-white/[0.05] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+
+              <div className="flex justify-between items-start mb-8 relative z-10">
+                <div className="text-[#a1a1aa] text-xs font-mono uppercase tracking-[0.2em] border border-white/[0.1] px-4 py-2 rounded-full backdrop-blur-md">
+                  THE HERO
                 </div>
-                <div className="w-12 h-12 bg-white flex items-center justify-center border-4 border-black group-hover:bg-[#22c55e] transition-colors rounded-full">
-                  <span className="text-black font-black text-xl">↗</span>
+                <div className="w-12 h-12 bg-white/[0.05] flex items-center justify-center rounded-full border border-white/[0.1] group-hover:bg-white group-hover:text-black transition-all duration-500">
+                  <span className="font-light text-xl">↗</span>
                 </div>
               </div>
 
-              <div className="flex-grow flex items-center justify-center py-10">
-                {/* Replace this with Doitforme_logo.png when ready, using a bold placeholder text for now to match brutalism if image fails */}
+              <div className="flex-grow flex items-center justify-center py-10 relative z-10 w-full h-[200px] md:h-auto">
                 <div className="relative w-full max-w-sm h-32 md:h-48">
-                  <Image src="/Doitforme_logo.png" alt="DoItForMe" fill className="object-contain filter grayscale invert group-hover:grayscale-0 transition-all duration-500" />
+                  <Image
+                    src="/Doitforme_logo.png"
+                    alt="DoItForMe"
+                    fill
+                    className="object-contain filter grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700 drop-shadow-[0_0_20px_rgba(255,255,255,0.3)]"
+                  />
                 </div>
               </div>
 
-              <div>
-                <h3 className="text-4xl md:text-6xl font-black tracking-tighter uppercase text-white group-hover:text-[#22c55e] transition-colors">
+              <div className="relative z-10">
+                <h3 className="text-3xl md:text-5xl font-bold tracking-tight text-white group-hover:text-shadow-glow transition-colors duration-500">
                   The Campus Economy.
                 </h3>
+                <p className="mt-4 text-[#a1a1aa] font-medium max-w-lg">
+                  The premier marketplace infrastructure for student transactions.
+                </p>
               </div>
             </motion.a>
 
             {/* The Viral Star Card - Vasooli */}
             <motion.div
               onClick={scrollToVasooli}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              whileHover={{ scale: 1.02 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
               viewport={{ once: true }}
-              className="group cursor-pointer md:col-span-4 bg-black border-4 border-white p-8 relative flex flex-col justify-between min-h-[400px] md:min-h-[500px] transition-all duration-300 hover:-translate-y-2 hover:-translate-x-2 shadow-[8px_8px_0_0_rgba(255,255,255,1)] hover:shadow-[16px_16px_0_0_#ef4444]"
+              className="group cursor-pointer md:col-span-4 bg-[#0a0f0d] border border-[#22c55e]/10 rounded-3xl p-8 relative flex flex-col justify-between min-h-[400px] md:min-h-[500px] overflow-hidden transition-all duration-500 shadow-[0_0_0_rgba(34,197,94,0)] hover:shadow-[0_20px_60px_rgba(34,197,94,0.15)] hover:border-[#22c55e]/30"
             >
-              <div className="flex justify-between items-start mb-8">
-                <div className="bg-white text-black text-xs md:text-sm font-black uppercase tracking-tighter px-4 py-2 border-2 border-black inline-block group-hover:bg-[#ef4444] group-hover:text-white transition-colors">
-                  #02 / THE VIRAL STAR
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_100%_100%,_rgba(34,197,94,0.1)_0%,_transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+
+              <div className="flex justify-between items-start mb-8 relative z-10">
+                <div className="text-[#22c55e] text-xs font-mono uppercase tracking-[0.2em] border border-[#22c55e]/20 px-4 py-2 rounded-full backdrop-blur-md">
+                  THE VIRAL STAR
                 </div>
               </div>
 
-              <div className="flex-grow flex items-center justify-center py-8">
-                <h2 className="text-[100px] md:text-[140px] leading-none mb-0 pb-0">💀</h2>
+              <div className="flex-grow flex items-center justify-center py-8 relative z-10">
+                <motion.div
+                  animate={{ y: [0, -10, 0] }}
+                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                  className="text-[100px] md:text-[140px] leading-none mb-0 pb-0 drop-shadow-[0_0_30px_rgba(34,197,94,0.2)]"
+                >
+                  💀
+                </motion.div>
               </div>
 
-              <div>
-                <h3 className="text-3xl md:text-5xl font-black tracking-tighter uppercase text-white group-hover:text-[#ef4444] transition-colors">
+              <div className="relative z-10">
+                <h3 className="text-2xl md:text-4xl font-bold tracking-tight text-white group-hover:text-[#22c55e] transition-colors duration-500">
                   Weaponized Nostalgia.
                 </h3>
+                <p className="mt-4 text-[#a1a1aa] font-medium">
+                  Automate debt collection with chaos.
+                </p>
               </div>
             </motion.div>
           </div>
@@ -140,32 +150,32 @@ export default function Home() {
         FOOTER
         ====================================================================
       */}
-      <footer id="about-us" className="border-t-4 border-white bg-black pt-16 pb-8 px-6 relative z-10 mt-20">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 text-sm text-white mb-12">
+      <footer id="about-us" className="bg-black pt-24 pb-8 px-6 relative z-10 border-t border-white/[0.05]">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 text-sm text-[#a1a1aa] mb-12">
           <div>
-            <div className="font-black tracking-tighter uppercase text-white hover:text-[#22c55e] transition-colors text-4xl mb-6 inline-block">
+            <div className="font-black tracking-tighter uppercase text-white text-3xl mb-6 inline-block opacity-80 hover:opacity-100 transition-opacity">
               ALMMATIX
             </div>
-            <p className="max-w-sm leading-relaxed text-white/50 text-base font-mono">
-              The infrastructure for the next generation. Building peer-to-peer marketplaces and aggressive collection systems.
+            <p className="max-w-sm leading-relaxed text-[#a1a1aa]/80 text-base font-medium">
+              The definitive infrastructure for the next generation. Designing peer-to-peer marketplaces and high-leverage protocol systems.
             </p>
           </div>
-          <div className="flex flex-col md:items-end justify-center space-y-4 font-mono">
-            <p className="font-bold tracking-tighter uppercase text-white text-xl mb-2 border-b-2 border-[#22c55e] inline-block pb-1">CONTACT_US</p>
-            <a href="mailto:doitforme.in@gmail.com" className="hover:bg-[#22c55e] hover:text-black px-2 py-1 transition-colors text-white text-lg">
-              &gt; doitforme.in@gmail.com
+          <div className="flex flex-col md:items-end justify-center space-y-4">
+            <p className="font-mono tracking-[0.2em] uppercase text-white/50 text-xs mb-2">CONTACT_</p>
+            <a href="mailto:doitforme.in@gmail.com" className="hover:text-white transition-colors text-lg font-light tracking-wide">
+              doitforme.in@gmail.com
             </a>
-            <a href="tel:+919344110272" className="hover:bg-[#22c55e] hover:text-black px-2 py-1 transition-colors text-white text-lg">
-              &gt; +91 9344110272
+            <a href="tel:+919344110272" className="hover:text-white transition-colors text-lg font-light tracking-wide">
+              +91 9344110272
             </a>
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 border-t border-white/20 pt-8 text-xs font-mono tracking-wide uppercase text-white/50">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 border-t border-white/[0.05] pt-8 text-[10px] font-mono tracking-[0.2em] uppercase text-[#a1a1aa]/40">
           <p>&copy; {new Date().getFullYear()} Almmatix. ALL RIGHTS RESERVED.</p>
-          <div className="flex gap-6">
-            <span id="terms" className="hover:text-[#22c55e] transition-colors cursor-pointer">TERMS & CONDITIONS</span>
-            <span className="hover:text-[#22c55e] transition-colors cursor-pointer">PRIVACY POLICY</span>
+          <div className="flex gap-8">
+            <span id="terms" className="hover:text-white transition-colors cursor-pointer">TERMS</span>
+            <span className="hover:text-white transition-colors cursor-pointer">PRIVACY</span>
           </div>
         </div>
       </footer>

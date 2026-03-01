@@ -6,9 +6,9 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 const memes = [
-    { src: "/vasooli.gif", label: "Aayee! Tera dost ro raha hai..." },
-    { src: "/baburao.gif", label: "Arre deva! Khopdi tod saale ka..." },
-    { src: "/circuit.gif", label: "Aye Mamu! Bole toh tere dost ne bola..." }
+    { src: "/vasooli.gif", name: "Vasooli Bhai", label: "Aayee! Tera dost ro raha hai..." },
+    { src: "/baburao.gif", name: "Baburao", label: "Arre deva! Khopdi tod saale ka..." },
+    { src: "/circuit.gif", name: "Circuit", label: "Aye Mamu! Bole toh tere dost ne bola..." }
 ];
 
 export default function VasooliBhaiSection() {
@@ -25,130 +25,141 @@ export default function VasooliBhaiSection() {
     const currentMeme = memes[currentMemeIndex];
 
     return (
-        <section className="relative w-full min-h-screen bg-black flex items-center justify-center py-24 md:py-32 overflow-hidden border-t-4 border-white">
-            {/* Ambient Noise overlay */}
-            <div className="absolute inset-0 pointer-events-none opacity-[0.03] mix-blend-overlay z-0">
-                <svg className="w-full h-full">
-                    <filter id="noiseFilterBody">
-                        <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" />
-                    </filter>
-                    <rect width="100%" height="100%" filter="url(#noiseFilterBody)" />
-                </svg>
-            </div>
+        <section className="relative w-full min-h-screen bg-[#000000] flex items-center justify-center py-24 md:py-32 overflow-hidden border-t-0">
 
-            {/* Brutalist Grid Background overlay */}
-            <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:50px_50px] pointer-events-none" />
+            {/* Cyber Grid Background */}
+            <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:60px_60px] pointer-events-none" />
 
             <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 md:gap-24 items-center z-10 w-full relative">
 
-                {/* Left Side: Z-Pattern Text Payload & Brutalism */}
+                {/* Left Side: The Pitch (Scroll Animated) */}
                 <motion.div
-                    initial={{ opacity: 0, x: -50 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.8, ease: "easeOut" }}
+                    initial={{ opacity: 0, x: -60, filter: "blur(10px)" }}
+                    whileInView={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+                    transition={{ type: "spring", stiffness: 80, damping: 20 }}
                     viewport={{ once: true, margin: "-100px" }}
                     className="flex flex-col items-start"
                 >
-                    <div className="mb-6 inline-block bg-white text-black text-xs md:text-sm font-black uppercase tracking-tighter px-4 py-2 border-2 border-transparent relative shadow-[4px_4px_0_0_#22c55e]">
-                        VASOOLI_PROTOCOL_V1
+                    <div className="mb-6 inline-block bg-[#22c55e]/10 text-[#22c55e] border border-[#22c55e]/30 text-xs font-mono font-bold uppercase tracking-widest px-4 py-2 rounded-full">
+                        {"// VASOOLI_PROTOCOL_V1"}
                     </div>
 
-                    <h2 className="text-5xl md:text-8xl font-black tracking-tighter uppercase leading-[0.9] mb-8 text-white">
-                        Collect with <span className="bg-[#22c55e] text-black px-2 font-mono italic inline-block mt-2">Chaos.</span>
+                    <h2 className="text-5xl md:text-7xl font-black tracking-tighter uppercase leading-[0.9] mb-6 text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.1)]">
+                        Collect with <br />
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#22c55e] to-[#ccff00] drop-shadow-[0_0_20px_rgba(34,197,94,0.3)]">
+                            Chaos.
+                        </span>
                     </h2>
-                    <p className="text-xl md:text-2xl text-white/80 tracking-tighter max-w-md font-bold leading-tight mb-12 border-l-4 border-[#22c55e] pl-4">
-                        Turn micro-debts into a Bollywood comedy scene. We know your friends &quot;forgot&quot; to split the bill.
+
+                    <p className="text-xl text-white/60 tracking-tight max-w-md font-medium leading-relaxed mb-10 border-l-2 border-white/20 pl-4">
+                        Turn micro-debts into a Bollywood comedy scene. We know your friends &quot;forgot&quot; to split the bill. Automate the recovery process.
                     </p>
 
-                    {/* Brutalist CTA Button */}
-                    <button
+                    {/* Smooth Hover CTA Button */}
+                    <motion.button
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
                         onClick={() => router.push('/vasooli')}
-                        className="group bg-black border-4 border-[#22c55e] text-[#22c55e] px-8 py-4 text-xl md:text-2xl font-black uppercase tracking-tighter hover:bg-[#22c55e] hover:text-black transition-all duration-0 shadow-[8px_8px_0_0_#ffffff] hover:shadow-[12px_12px_0_0_#ffffff] active:translate-x-1 active:translate-y-1 active:shadow-[4px_4px_0_0_#ffffff]"
+                        className="relative group overflow-hidden rounded-full bg-white text-black px-10 py-4 font-black uppercase tracking-widest text-lg shadow-[0_0_40px_rgba(255,255,255,0.1)] transition-all hover:shadow-[0_0_60px_rgba(34,197,94,0.3)]"
                     >
-                        Sign in to Unleash
-                    </button>
+                        <span className="relative z-10 group-hover:text-black transition-colors">
+                            Sign in to Unleash →
+                        </span>
+                        <div className="absolute inset-0 h-full w-full scale-0 rounded-full bg-[#22c55e] transition-all duration-300 group-hover:scale-100 group-hover:rounded-full"></div>
+                    </motion.button>
                 </motion.div>
 
-                {/* Right Side: The WhatsApp Meme Frame */}
+                {/* Right Side: Floating WhatsApp Mockup (Scroll Animated for Entry) */}
                 <motion.div
-                    initial={{ opacity: 0, scale: 0.95 }}
+                    initial={{ opacity: 0, scale: 0.9 }}
                     whileInView={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.5, ease: "easeOut", delay: 0.2 }}
+                    transition={{ type: "spring", stiffness: 60, damping: 15, delay: 0.2 }}
                     viewport={{ once: true, margin: "-100px" }}
                     className="relative w-full max-w-sm mx-auto lg:mx-0"
                 >
-                    {/* Shadow behind phone frame -> Brutalist Block */}
-                    <div className="absolute inset-0 bg-[#22c55e] translate-x-4 translate-y-4" />
+                    {/* Infinite Float Animation (y: [0, -10, 0]) */}
+                    <motion.div
+                        animate={{ y: [0, -10, 0] }}
+                        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                        className="relative w-full h-full"
+                    >
+                        {/* Glowing Backdrop */}
+                        <div className="absolute -inset-4 bg-[#22c55e]/10 rounded-[3rem] blur-3xl pointer-events-none" />
 
-                    {/* Terminal / Neo-Brutalist Frame */}
-                    <div className="relative bg-[#000000] border-4 border-white flex flex-col h-[600px] z-10 overflow-hidden">
-                        {/* Terminal Header */}
-                        <div className="border-b-4 border-white px-4 py-3 flex items-center justify-between bg-black">
-                            <div className="flex items-center gap-3">
-                                <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center">
-                                    <span className="text-black font-black text-xl leading-none -mt-1">V</span>
+                        {/* Glassmorphic Phone Frame (Bezel-less Slab) */}
+                        <div className="relative bg-[#0b141a]/60 backdrop-blur-2xl border border-white/10 rounded-[2.5rem] flex flex-col h-[600px] z-10 overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.5)]">
+
+                            {/* Header */}
+                            <div className="border-b border-white/5 px-4 py-4 flex items-center justify-between bg-[#202c33]/40 backdrop-blur-md">
+                                <div className="flex items-center gap-3">
+                                    <div className="w-10 h-10 bg-gradient-to-br from-[#22c55e] to-green-800 rounded-full flex items-center justify-center shadow-[0_0_15px_rgba(34,197,94,0.4)]">
+                                        <span className="text-white font-black text-xl">V</span>
+                                    </div>
+                                    <div className="overflow-hidden h-[18px]">
+                                        {/* Masking Container for Title Swap */}
+                                        <AnimatePresence mode="popLayout">
+                                            <motion.h3
+                                                key={currentMeme.name}
+                                                initial={{ y: 20, opacity: 0 }}
+                                                animate={{ y: 0, opacity: 1 }}
+                                                exit={{ y: -20, opacity: 0 }}
+                                                transition={{ duration: 0.3, ease: "easeInOut" }}
+                                                className="text-sm font-bold text-white leading-none tracking-wide"
+                                            >
+                                                {currentMeme.name}
+                                            </motion.h3>
+                                        </AnimatePresence>
+                                        <p className="text-[11px] text-[#22c55e] mt-1 font-medium">typing threat...</p>
+                                    </div>
                                 </div>
-                                <div>
-                                    <h3 className="text-sm font-black uppercase text-white tracking-widest leading-none">TARGET: FRIEND</h3>
-                                    <p className="text-[10px] text-[#22c55e] font-mono mt-1">STATUS: ONLINE / EVADING</p>
+                            </div>
+
+                            {/* Chat Canvas */}
+                            <div className="flex-1 p-4 flex flex-col gap-4 overflow-hidden relative">
+                                {/* Receiver Message */}
+                                <motion.div
+                                    initial={{ opacity: 0, scale: 0.9, x: 20 }}
+                                    animate={{ opacity: 1, scale: 1, x: 0 }}
+                                    className="self-end max-w-[85%] bg-[#005c4b] text-[#e9edef] rounded-2xl rounded-tr-sm px-4 py-2 relative z-10 shadow-md border border-white/5"
+                                >
+                                    <p className="text-[14px] leading-snug font-medium">Bhai tu itna kyu piche pada hai 500 ke liye? 😭</p>
+                                </motion.div>
+
+                                {/* Animated Bot Response */}
+                                <AnimatePresence mode="wait">
+                                    <motion.div
+                                        key={currentMemeIndex}
+                                        initial={{ opacity: 0, scale: 0.9, y: 20, originX: 0 }}
+                                        animate={{ opacity: 1, scale: 1, y: 0 }}
+                                        exit={{ opacity: 0, scale: 0.95, filter: "blur(5px)" }}
+                                        transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                                        className="self-start relative w-[90%] bg-[#202c33]/80 backdrop-blur-md text-[#e9edef] rounded-2xl rounded-tl-sm p-2 z-10 shadow-lg border border-white/5"
+                                    >
+                                        <div className="relative w-full aspect-square rounded-xl overflow-hidden bg-black mb-2 border border-white/5">
+                                            <Image
+                                                src={currentMeme.src}
+                                                alt="Meme"
+                                                fill
+                                                unoptimized={true}
+                                                className="object-cover"
+                                            />
+                                        </div>
+                                        <p className="text-[14px] leading-snug px-2 pb-2 font-medium">
+                                            {currentMeme.label}
+                                        </p>
+                                    </motion.div>
+                                </AnimatePresence>
+                            </div>
+
+                            {/* Input Area */}
+                            <div className="px-4 py-3 flex items-center gap-2 border-t border-white/5 bg-[#202c33]/40 backdrop-blur-md">
+                                <div className="flex-1 bg-[#2a3942]/60 border border-white/5 rounded-full px-4 py-2.5 text-white/40 text-sm font-medium">
+                                    Message...
                                 </div>
                             </div>
-                        </div>
-
-                        {/* WhatsApp Chat Canvas */}
-                        <div className="flex-1 bg-black p-4 flex flex-col gap-4 overflow-hidden relative">
-
-                            {/* Receiver Message */}
-                            <div className="self-end max-w-[85%] bg-white text-black border-2 border-white px-3 py-2 relative z-10 shadow-[4px_4px_0_0_#22c55e]">
-                                <p className="text-[15px] font-bold leading-snug">Bhai tu itna kyu piche pada hai 500 ke liye? 😭</p>
-                            </div>
-
-                            {/* Sender Message (Vasooli Bhai with Meme) */}
-                            <div className="self-start relative w-[90%] bg-black text-white border-2 border-white p-2 mt-4 z-10 shadow-[4px_4px_0_0_#ef4444]">
-                                <div className="text-[10px] text-white/50 font-mono mb-2">SYSTEM_OVERRIDE // AUTO_RESPONDER</div>
-
-                                {/* Meme Carousel */}
-                                <div className="relative w-full aspect-square border-2 border-white overflow-hidden bg-[#22c55e] mb-2 flex flex-col">
-                                    <AnimatePresence mode="wait">
-                                        <motion.div
-                                            key={currentMemeIndex}
-                                            initial={{ opacity: 0, scale: 1.05 }}
-                                            animate={{ opacity: 1, scale: 1 }}
-                                            exit={{ opacity: 0, scale: 0.95 }}
-                                            transition={{ duration: 0.3 }}
-                                            className="absolute inset-0 flex flex-col"
-                                        >
-                                            <div className="relative flex-1">
-                                                <Image
-                                                    src={currentMeme.src}
-                                                    alt="Vasooli Meme"
-                                                    fill
-                                                    unoptimized={true}
-                                                    className="object-cover mix-blend-luminosity opacity-80"
-                                                />
-                                            </div>
-                                            <div className="bg-black text-[#22c55e] font-black text-xs md:text-sm p-2 uppercase tracking-tighter text-center leading-tight border-t-2 border-white">
-                                                {currentMeme.label}
-                                            </div>
-                                        </motion.div>
-                                    </AnimatePresence>
-                                </div>
-
-                                <p className="text-[14px] font-bold leading-snug px-1 pb-1">
-                                    Link bhej diya hai. Pay kar warna sach mein screenhots viral kar dunga. 🏏
-                                </p>
-                            </div>
 
                         </div>
-
-                        {/* Input Area */}
-                        <div className="px-3 py-4 flex items-center gap-2 border-t-4 border-white bg-[#22c55e]">
-                            <div className="flex-1 bg-black border-2 border-white px-4 py-2 text-white font-mono text-xs uppercase opacity-70">
-                                ENCRYPTED_CONNECTION...
-                            </div>
-                        </div>
-
-                    </div>
+                    </motion.div>
                 </motion.div>
 
             </div>
