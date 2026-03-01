@@ -27,8 +27,17 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark scroll-smooth">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-black text-white`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-black text-white relative`}
       >
+        {/* Global Fixed CRT Noise Overlay */}
+        <div className="fixed inset-0 pointer-events-none opacity-[0.03] mix-blend-overlay z-50">
+          <svg className="w-full h-full">
+            <filter id="globalNoise">
+              <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" />
+            </filter>
+            <rect width="100%" height="100%" filter="url(#globalNoise)" />
+          </svg>
+        </div>
         {children}
       </body>
     </html>

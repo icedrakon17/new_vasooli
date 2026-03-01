@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabaseBrowser";
-import { Skull, LogIn, ArrowRight, Loader2, Dog, Wallet, Target, MessageSquare } from "lucide-react";
 import type { User } from '@supabase/supabase-js';
 
 export default function VasooliApp() {
@@ -96,14 +95,14 @@ export default function VasooliApp() {
                 throw new Error("Bot trigger failed. Check API bridge.");
             }
 
-            setStatusMsg({ type: "success", text: "Target locked. Dogs unleashed. 🐕💨" });
+            setStatusMsg({ type: "success", text: "TARGET LOCKED. DOGS UNLEASHED. 🐕💨" });
             setTargetName("");
             setTargetPhone("");
             setAmount("");
             setReason("");
         } catch (err: unknown) {
             console.error(err);
-            setStatusMsg({ type: "error", text: err instanceof Error ? err.message : "Something went wrong." });
+            setStatusMsg({ type: "error", text: err instanceof Error ? err.message : "SYSTEM FAILURE." });
         } finally {
             setIsSubmitting(false);
         }
@@ -111,98 +110,98 @@ export default function VasooliApp() {
 
     if (loadingContext) {
         return (
-            <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center text-[#22c55e]">
-                <Loader2 className="w-12 h-12 animate-spin" />
+            <div className="min-h-screen bg-black flex items-center justify-center text-[#22c55e] font-mono font-black text-2xl uppercase tracking-tighter">
+                LOADING_PROTOCOL...
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen bg-[#0a0a0a] text-[#ededed] font-[family-name:var(--font-geist-sans)] selection:bg-[#22c55e] selection:text-black p-6 md:p-12 relative overflow-hidden">
-            {/* Background decorations */}
-            <div className="fixed inset-0 z-0 pointer-events-none opacity-20">
-                <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#22c55e] rounded-full mix-blend-screen filter blur-[200px]" />
-                <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-red-600 rounded-full mix-blend-screen filter blur-[200px]" />
-            </div>
+        <div className="min-h-screen bg-black text-[#ededed] font-mono selection:bg-[#22c55e] selection:text-black p-6 md:p-12 relative overflow-x-hidden">
+            {/* Background grid */}
+            <div className="fixed inset-0 bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none z-0" />
 
-            <div className="max-w-3xl mx-auto relative z-10">
+            <div className="max-w-4xl mx-auto relative z-10 pt-20">
                 {/* Header */}
-                <header className="flex justify-between items-center mb-16 border-b border-white/10 pb-6">
-                    <div className="flex items-center gap-3">
-                        <span className="text-4xl filter drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">🕶️</span>
+                <header className="flex flex-col md:flex-row justify-between items-start md:items-center mb-16 border-b-4 border-white pb-6 relative">
+                    <div className="flex items-center gap-4 mb-4 md:mb-0">
+                        <div className="w-12 h-12 bg-[#22c55e] border-4 border-white flex items-center justify-center transform -rotate-6 shadow-[4px_4px_0_0_#ffffff]">
+                            <span className="text-black font-black text-2xl">V</span>
+                        </div>
                         <div>
-                            <h1 className="text-2xl font-bold tracking-tight text-white group-hover:text-[#22c55e] transition-colors">Vasooli<span className="text-[#22c55e]">.ai</span></h1>
-                            <p className="text-xs text-white/50 font-[family-name:var(--font-geist-mono)]">Meme-Powered Debt Collection</p>
+                            <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-white uppercase leading-none">
+                                Vasooli<span className="text-[#22c55e]">.ai</span>
+                            </h1>
+                            <p className="text-xs text-[#22c55e] font-bold uppercase tracking-widest mt-1">
+                                TARGET_ACQUISITION_TERMINAL
+                            </p>
                         </div>
                     </div>
                     {user && (
                         <button
                             onClick={handleLogout}
-                            className="text-sm px-4 py-2 border border-white/10 rounded-full hover:bg-white/5 transition-colors font-medium"
+                            className="text-sm font-black uppercase text-white hover:text-black hover:bg-white border-2 border-white px-4 py-2 transition-colors shadow-[4px_4px_0_0_#22c55e]"
                         >
-                            Sign Out
+                            SYS.LOGOUT
                         </button>
                     )}
                 </header>
 
                 {!user ? (
                     // UNAUTHENTICATED STATE
-                    <div className="flex flex-col items-center text-center py-20">
-                        <div className="mb-8 relative">
-                            <div className="absolute inset-0 bg-[#22c55e] blur-3xl opacity-20 animate-pulse rounded-full" />
-                            <Skull className="w-32 h-32 text-[#22c55e] relative z-10 drop-shadow-[0_0_15px_rgba(34,197,94,0.4)]" />
+                    <div className="flex flex-col items-start border-4 border-white bg-black p-8 md:p-16 relative shadow-[16px_16px_0_0_#22c55e]">
+                        <div className="bg-white text-black font-black uppercase text-sm px-4 py-2 border-2 border-black inline-block mb-8">
+                            AUTH_REQUIRED
                         </div>
 
-                        <h2 className="text-5xl md:text-7xl font-black mb-6 tracking-tighter uppercase leading-none">
-                            Send the dogs. <br />
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-[#22c55e]">Collect your debts.</span>
+                        <h2 className="text-6xl md:text-[100px] font-black tracking-tighter uppercase leading-[0.85] mb-6 text-white">
+                            SEND THE<br /><span className="text-[#22c55e]">DOGS.</span>
                         </h2>
 
-                        <p className="text-xl text-white/60 mb-12 max-w-xl font-[family-name:var(--font-geist-mono)]">
-                            Tired of begging your friends to pay you back for that Friday night pizza? Let Vasooli Bhai handle it. Chaotic good automated WhatsApp reminders.
+                        <p className="text-xl md:text-2xl text-white/80 max-w-xl font-bold mb-12 border-l-4 border-white pl-4">
+                            Tired of begging your friends to pay you back? Let Vasooli Bhai handle it. Chaotic good automated WhatsApp reminders.
                         </p>
 
                         <button
                             onClick={handleLogin}
-                            className="group relative inline-flex items-center justify-center gap-3 px-8 py-5 text-lg font-bold text-black bg-[#22c55e] rounded-full overflow-hidden transition-transform hover:scale-105 active:scale-95 shadow-[0_0_40px_rgba(34,197,94,0.3)] hover:shadow-[0_0_60px_rgba(34,197,94,0.5)]"
+                            className="w-full md:w-auto bg-[#22c55e] text-black font-black uppercase text-xl md:text-3xl px-12 py-6 border-4 border-white hover:bg-white hover:text-[#22c55e] hover:border-[#22c55e] transition-all duration-0 shadow-[8px_8px_0_0_#ffffff] hover:shadow-[12px_12px_0_0_#22c55e] active:translate-x-1 active:translate-y-1 active:shadow-[4px_4px_0_0_#22c55e]"
                         >
-                            <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out" />
-                            <LogIn className="w-6 h-6 relative z-10" />
-                            <span className="relative z-10">Login with Google</span>
-                            <ArrowRight className="w-5 h-5 relative z-10 group-hover:translate-x-1 transition-transform" />
+                            LOGIN VIA GOOGLE -&gt;
                         </button>
                     </div>
                 ) : (
                     // AUTHENTICATED STATE
-                    <div className="bg-white/[0.03] border border-white/10 p-8 md:p-12 rounded-3xl backdrop-blur-xl shadow-2xl relative overflow-hidden">
-                        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#22c55e] to-transparent opacity-50" />
+                    <div className="border-4 border-white bg-black p-8 md:p-12 relative shadow-[16px_16px_0_0_#ef4444]">
+                        <div className="absolute top-0 right-0 bg-[#ef4444] text-black font-black text-xs px-3 py-1 border-b-4 border-l-4 border-white hidden md:block">
+                            LOCKED_ON_TARGET
+                        </div>
 
-                        <div className="mb-10 text-center">
-                            <h2 className="text-3xl font-black mb-2 uppercase tracking-wide">Launch a Bounty</h2>
-                            <p className="text-white/50 text-sm font-[family-name:var(--font-geist-mono)]">
-                                Fill the details. We&apos;ll do the dirty work.
+                        <div className="mb-10 mt-4 md:mt-0">
+                            <h2 className="text-4xl md:text-6xl font-black mb-2 uppercase tracking-tighter text-white">Initiate Bounty</h2>
+                            <p className="text-[#22c55e] font-bold text-sm uppercase tracking-widest">
+                                &gt; ENTER_TARGET_COORDINATES
                             </p>
                         </div>
 
-                        <form onSubmit={handleSubmit} className="space-y-6">
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <div className="space-y-2">
-                                    <label className="text-sm font-medium text-white/80 flex items-center gap-2">
-                                        <Target className="w-4 h-4 text-[#22c55e]" /> Target&apos;s Name
+                        <form onSubmit={handleSubmit} className="space-y-8">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+                                <div className="space-y-4">
+                                    <label className="text-sm font-black text-white uppercase tracking-widest block">
+                                        &gt; TARGET_ID (NAME)
                                     </label>
                                     <input
                                         type="text"
                                         required
                                         value={targetName}
                                         onChange={(e) => setTargetName(e.target.value)}
-                                        className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-[#22c55e]/50 focus:border-transparent transition-all"
+                                        className="w-full bg-transparent border-t-0 border-l-0 border-r-0 border-b-4 border-white border-dashed rounded-none px-0 py-3 text-white placeholder-white/30 text-2xl font-bold focus:outline-none focus:ring-0 focus:border-[#22c55e] focus:border-solid transition-colors"
                                         placeholder="e.g. Ramesh"
                                     />
                                 </div>
 
-                                <div className="space-y-2">
-                                    <label className="text-sm font-medium text-white/80 flex items-center gap-2">
-                                        <MessageSquare className="w-4 h-4 text-[#22c55e]" /> Target&apos;s WhatsApp
+                                <div className="space-y-4">
+                                    <label className="text-sm font-black text-white uppercase tracking-widest block">
+                                        &gt; COMM_LINK (PHONE)
                                     </label>
                                     <input
                                         type="tel"
@@ -210,17 +209,16 @@ export default function VasooliApp() {
                                         pattern="[0-9]{10}"
                                         value={targetPhone}
                                         onChange={(e) => setTargetPhone(e.target.value)}
-                                        className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-[#22c55e]/50 focus:border-transparent transition-all"
+                                        className="w-full bg-transparent border-t-0 border-l-0 border-r-0 border-b-4 border-white border-dashed rounded-none px-0 py-3 text-white placeholder-white/30 text-2xl font-bold focus:outline-none focus:ring-0 focus:border-[#22c55e] focus:border-solid transition-colors"
                                         placeholder="10 digit number"
                                     />
-                                    <p className="text-xs text-white/40">Don&apos;t include country code.</p>
                                 </div>
                             </div>
 
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <div className="space-y-2">
-                                    <label className="text-sm font-medium text-white/80 flex items-center gap-2">
-                                        <Wallet className="w-4 h-4 text-[#22c55e]" /> Amount (₹)
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+                                <div className="space-y-4">
+                                    <label className="text-sm font-black text-white uppercase tracking-widest block">
+                                        &gt; AMOUNT_INR (₹)
                                     </label>
                                     <input
                                         type="number"
@@ -228,47 +226,41 @@ export default function VasooliApp() {
                                         min="1"
                                         value={amount}
                                         onChange={(e) => setAmount(e.target.value)}
-                                        className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-[#22c55e]/50 focus:border-transparent transition-all"
+                                        className="w-full bg-transparent border-t-0 border-l-0 border-r-0 border-b-4 border-white border-dashed rounded-none px-0 py-3 text-white placeholder-white/30 text-2xl font-bold focus:outline-none focus:ring-0 focus:border-[#22c55e] focus:border-solid transition-colors"
                                         placeholder="e.g. 500"
                                     />
                                 </div>
 
-                                <div className="space-y-2">
-                                    <label className="text-sm font-medium text-white/80 flex items-center gap-2">
-                                        <Dog className="w-4 h-4 text-[#22c55e]" /> Reason
+                                <div className="space-y-4">
+                                    <label className="text-sm font-black text-white uppercase tracking-widest block">
+                                        &gt; MISSION_REASON
                                     </label>
                                     <input
                                         type="text"
                                         required
                                         value={reason}
                                         onChange={(e) => setReason(e.target.value)}
-                                        className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-[#22c55e]/50 focus:border-transparent transition-all"
+                                        className="w-full bg-transparent border-t-0 border-l-0 border-r-0 border-b-4 border-white border-dashed rounded-none px-0 py-3 text-white placeholder-white/30 text-2xl font-bold focus:outline-none focus:ring-0 focus:border-[#22c55e] focus:border-solid transition-colors"
                                         placeholder="e.g. Friday Pizza"
                                     />
                                 </div>
                             </div>
 
                             {statusMsg.text && (
-                                <div className={`p-4 rounded-xl text-sm font-medium ${statusMsg.type === 'success' ? 'bg-[#22c55e]/10 text-[#22c55e] border border-[#22c55e]/20' : 'bg-red-500/10 text-red-400 border border-red-500/20'}`}>
+                                <div className={`p-4 border-4 font-bold uppercase ${statusMsg.type === 'success' ? 'bg-[#22c55e] text-black border-white' : 'bg-[#ef4444] text-white border-black'}`}>
                                     {statusMsg.text}
                                 </div>
                             )}
 
-                            <button
-                                type="submit"
-                                disabled={isSubmitting}
-                                className="w-full group relative inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-black tracking-widest uppercase text-black bg-[#22c55e] rounded-xl overflow-hidden transition-all hover:scale-[1.02] active:scale-95 disabled:opacity-70 disabled:hover:scale-100 mt-8"
-                            >
-                                <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out" />
-                                {isSubmitting ? (
-                                    <Loader2 className="w-6 h-6 animate-spin relative z-10" />
-                                ) : (
-                                    <>
-                                        <Skull className="w-6 h-6 relative z-10" />
-                                        <span className="relative z-10">Unleash Vasooli Bhai</span>
-                                    </>
-                                )}
-                            </button>
+                            <div className="pt-8">
+                                <button
+                                    type="submit"
+                                    disabled={isSubmitting}
+                                    className="w-full bg-black text-[#22c55e] font-black uppercase text-2xl md:text-4xl py-6 border-4 border-[#22c55e] hover:bg-[#22c55e] hover:text-black transition-colors duration-0 disabled:opacity-50 disabled:cursor-not-allowed shadow-[8px_8px_0_0_#ffffff] hover:shadow-[12px_12px_0_0_#ffffff] active:translate-x-1 active:translate-y-1 active:shadow-[4px_4px_0_0_#ffffff]"
+                                >
+                                    {isSubmitting ? "PROCESSING..." : "[ INIT_VASOOLI_PROTOCOL ]"}
+                                </button>
+                            </div>
                         </form>
                     </div>
                 )}
