@@ -151,15 +151,15 @@ export default function VasooliApp() {
                     // UNAUTHENTICATED STATE
                     <div className="flex flex-col items-start border-4 border-white bg-black p-8 md:p-16 relative shadow-[16px_16px_0_0_#22c55e]">
                         <div className="bg-white text-black font-black uppercase text-sm px-4 py-2 border-2 border-black inline-block mb-8">
-                            AUTH_REQUIRED
+                            AUTHENTICATION_REQUIRED
                         </div>
 
                         <h2 className="text-6xl md:text-[100px] font-black tracking-tighter uppercase leading-[0.85] mb-6 text-white">
-                            SEND THE<br /><span className="text-[#22c55e]">DOGS.</span>
+                            SEND IN THE<br /><span className="text-[#22c55e]">DOGS.</span>
                         </h2>
 
                         <p className="text-xl md:text-2xl text-white/80 max-w-xl font-bold mb-12 border-l-4 border-white pl-4">
-                            Tired of begging your friends to pay you back? Let Vasooli Bhai handle it. Chaotic good automated WhatsApp reminders.
+                            Tired of begging your friends to pay you back? Let Vasooli Bhai handle it. Chaotic automated WhatsApp reminders that sound like you.
                         </p>
 
                         <button

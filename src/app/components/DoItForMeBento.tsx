@@ -33,7 +33,7 @@ export default function DoItForMeBento() {
                 >
                     <div className="mb-6 inline-flex border border-purple-500/30 bg-purple-500/10 rounded-full px-5 py-2 backdrop-blur-md">
                         <span className="text-xs font-bold tracking-[0.2em] uppercase text-purple-400">
-                            DoItForMe Eco-System
+                            DoItForMe Ecosystem
                         </span>
                     </div>
                     <div className="relative w-24 h-24 md:w-32 md:h-32 mb-6">
@@ -68,7 +68,7 @@ export default function DoItForMeBento() {
                                     Gig <span className="text-indigo-400">Marketplace</span>
                                 </h3>
                                 <p className="text-white/60 mb-12 text-lg font-medium">
-                                    Why do your own assignments? Hire top-tier seniors to build, write, and hustle for you. Or become the supplier.
+                                    Why do your own assignments? Hire top-tier professionals to build, write, and hustle for you or become the pro.
                                 </p>
 
                                 <div className="mt-auto relative w-full h-48 md:h-64 flex items-center justify-center isolate">
@@ -106,7 +106,7 @@ export default function DoItForMeBento() {
                                     Student <span className="text-pink-400">OLX</span>
                                 </h3>
                                 <p className="text-white/60 mb-12 text-lg font-medium">
-                                    Buy, sell, and rent used items. From drafters to PS5s, rotate your assets locally without shipping fees.
+                                    Buy, sell, and rent used items. From drafters to PS5s, lend your assets locally without shipping fees.
                                 </p>
 
                                 <div className="mt-auto relative w-full h-48 md:h-64 flex items-center justify-center isolate">

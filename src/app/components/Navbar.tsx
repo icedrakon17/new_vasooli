@@ -50,13 +50,13 @@ export default function Navbar() {
                 <div className="hidden md:flex items-center gap-8 z-10">
                     <Link
                         href="#our-product"
-                        className="text-[11px] font-bold tracking-tighter uppercase text-white hover:text-[#ccff00] transition-colors"
+                        className="text-[11px] font-bold tracking-tighter uppercase text-white hover:text-[#FF7200] transition-colors"
                     >
                         Our Product
                     </Link>
                     <Link
                         href="#about-us"
-                        className="text-[11px] font-bold tracking-tighter uppercase text-white hover:text-[#ccff00] transition-colors"
+                        className="text-[11px] font-bold tracking-tighter uppercase text-white hover:text-[#FF7200] transition-colors"
                     >
                         About Us
                     </Link>
@@ -66,7 +66,7 @@ export default function Navbar() {
                     */}
                     <button
                         onClick={handleLogin}
-                        className="text-[10px] font-black tracking-tighter uppercase bg-[#ccff00] text-black px-4 py-1 border-2 border-transparent hover:bg-black hover:text-[#ccff00] hover:border-[#ccff00] transition-all duration-0 shadow-[2px_2px_0_0_#ffffff] hover:shadow-[3px_3px_0_0_#ccff00]"
+                        className="text-[10px] font-black tracking-tighter uppercase bg-white text-black px-4 py-1 border-2 border-transparent hover:bg-[#FF7200] hover:text-white hover:border-white transition-all duration-0 shadow-[2px_2px_0_0_#080808] hover:shadow-[3px_3px_0_0_#080808]"
                     >
                         JOIN ECOSYSTEM
                     </button>

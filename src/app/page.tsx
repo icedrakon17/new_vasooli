@@ -23,7 +23,7 @@ export default function Home() {
   };
 
   return (
-    <main className={`min-h-screen bg-[#030303] text-[#a1a1aa] font-[family-name:var(--font-geist-sans)] selection:bg-[#ccff00] selection:text-black m-0 p-0 w-full relative ${!loadingComplete ? "h-screen overflow-y-hidden" : ""}`}>
+    <main className={`min-h-screen bg-[#030303] text-[#a1a1aa] font-[family-name:var(--font-geist-sans)] selection:bg-[#FF7200] selection:text-black m-0 p-0 w-full relative ${!loadingComplete ? "h-screen overflow-y-hidden" : ""}`}>
 
       <AnimatePresence>
         {!loadingComplete && (
@@ -76,13 +76,13 @@ export default function Home() {
                   whileHover={{ scale: 1.02 }}
                   transition={{ duration: 0.5 }}
                   viewport={{ once: true, margin: "-100px" }}
-                  className="group md:col-span-8 bg-white/[0.02] backdrop-blur-3xl border border-white/5 rounded-3xl p-8 md:p-12 relative flex flex-col justify-between min-h-[500px] overflow-hidden transition-all duration-500 hover:shadow-[0_20px_60px_rgba(204,255,0,0.1)] hover:border-[#ccff00]"
+                  className="group md:col-span-8 bg-white/[0.02] backdrop-blur-3xl border border-white/5 rounded-3xl p-8 md:p-12 relative flex flex-col justify-between min-h-[500px] overflow-hidden transition-all duration-500 hover:shadow-[0_20px_60px_rgba(255,114,0,0.1)] hover:border-[#FF7200]"
                 >
                   <div className="flex justify-between items-start mb-8 relative z-10">
-                    <div className="text-[#a1a1aa] group-hover:text-[#ccff00] text-xs font-mono uppercase tracking-[0.2em] border border-white/10 group-hover:border-[#ccff00]/50 px-4 py-2 rounded-full backdrop-blur-md transition-colors duration-500">
+                    <div className="text-[#a1a1aa] group-hover:text-[#FF7200] text-xs font-mono uppercase tracking-[0.2em] border border-white/10 group-hover:border-[#FF7200]/50 px-4 py-2 rounded-full backdrop-blur-md transition-colors duration-500">
                       THE HERO
                     </div>
-                    <div className="w-12 h-12 bg-white/5 flex items-center justify-center rounded-full border border-white/10 group-hover:bg-[#ccff00] group-hover:text-black transition-all duration-500">
+                    <div className="w-12 h-12 bg-white/5 flex items-center justify-center rounded-full border border-white/10 group-hover:bg-[#FF7200] group-hover:text-black transition-all duration-500">
                       <span className="font-light text-xl">↗</span>
                     </div>
                   </div>
@@ -99,7 +99,7 @@ export default function Home() {
                   </div>
 
                   <div className="relative z-10">
-                    <h3 className="text-3xl md:text-5xl font-bold tracking-tight text-white group-hover:text-[#ccff00] transition-colors duration-500">
+                    <h3 className="text-3xl md:text-5xl font-bold tracking-tight text-white group-hover:text-[#FF7200] transition-colors duration-500">
                       The Campus Economy.
                     </h3>
                     <p className="mt-4 text-[#a1a1aa] font-medium max-w-lg">
@@ -116,10 +116,10 @@ export default function Home() {
                   whileHover={{ scale: 1.02 }}
                   transition={{ duration: 0.5, delay: 0.1 }}
                   viewport={{ once: true, margin: "-100px" }}
-                  className="group cursor-pointer md:col-span-4 bg-white/[0.02] backdrop-blur-3xl border border-white/5 rounded-3xl p-8 relative flex flex-col justify-between min-h-[400px] md:min-h-[500px] overflow-hidden transition-all duration-500 hover:shadow-[0_20px_60px_rgba(204,255,0,0.1)] hover:border-[#ccff00]"
+                  className="group cursor-pointer md:col-span-4 bg-white/[0.02] backdrop-blur-3xl border border-white/5 rounded-3xl p-8 relative flex flex-col justify-between min-h-[400px] md:min-h-[500px] overflow-hidden transition-all duration-500 hover:shadow-[0_20px_60px_rgba(255,114,0,0.1)] hover:border-[#FF7200]"
                 >
                   <div className="flex justify-between items-start mb-8 relative z-10">
-                    <div className="text-[#ccff00] text-xs font-mono uppercase tracking-[0.2em] border border-[#ccff00]/20 px-4 py-2 rounded-full backdrop-blur-md">
+                    <div className="text-[#FF7200] text-xs font-mono uppercase tracking-[0.2em] border border-[#FF7200]/20 px-4 py-2 rounded-full backdrop-blur-md">
                       THE VIRAL STAR
                     </div>
                   </div>
@@ -128,18 +128,18 @@ export default function Home() {
                     <motion.div
                       animate={{ y: [0, -10, 0] }}
                       transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                      className="relative w-32 h-32 md:w-40 md:h-40 drop-shadow-[0_0_30px_rgba(204,255,0,0.2)] group-hover:drop-shadow-[0_0_40px_rgba(204,255,0,0.5)] transition-all duration-500"
+                      className="relative w-32 h-32 md:w-40 md:h-40 drop-shadow-[0_0_30px_rgba(255,114,0,0.2)] group-hover:drop-shadow-[0_0_40px_rgba(255,114,0,0.5)] transition-all duration-500"
                     >
                       <Image src="/vasooli_bhai.png" alt="Vasooli Bhai" fill className="object-contain" unoptimized />
                     </motion.div>
                   </div>
 
                   <div className="relative z-10">
-                    <h3 className="text-2xl md:text-4xl font-bold tracking-tight text-white group-hover:text-[#ccff00] transition-colors duration-500">
-                      Weaponized Nostalgia.
+                    <h3 className="text-2xl md:text-4xl font-bold tracking-tight text-white group-hover:text-[#FF7200] transition-colors duration-500">
+                      Upgrade Nostalgia.
                     </h3>
                     <p className="mt-4 text-[#a1a1aa] font-medium">
-                      Automate debt collection with chaos.
+                      Automate debt collection with pure chaos.
                     </p>
                   </div>
                 </motion.div>
@@ -173,11 +173,11 @@ export default function Home() {
               </div>
               <div className="flex flex-col md:items-end justify-center space-y-4">
                 <p className="font-mono tracking-[0.2em] uppercase text-white/50 text-xs mb-2">CONTACT_</p>
-                <a href="mailto:doitforme.in@gmail.com" className="hover:text-[#ccff00] transition-colors text-lg font-light tracking-wide">
+                <a href="mailto:doitforme.in@gmail.com" className="hover:text-[#FF7200] transition-colors text-lg font-light tracking-wide">
                   doitforme.in@gmail.com
                 </a>
                 <a href="tel:+919344110272" className="hover:text-[#ccff00] transition-colors text-lg font-light tracking-wide">
-                  +91 9344110272
+                  +91 (934)411-0272
                 </a>
               </div>
             </div>

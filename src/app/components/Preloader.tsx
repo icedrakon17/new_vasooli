@@ -101,7 +101,7 @@ export default function Preloader({ onComplete }: { onComplete: () => void }) {
                         ease: "easeOut",
                         times: [0, 0.5, 1]
                     }}
-                    className="absolute w-[150vw] h-[3px] bg-[#ccff00] shadow-[0_0_30px_#ccff00,0_0_60px_#ccff00]"
+                    className="absolute w-[150vw] h-[3px] bg-[#FFFFFF] shadow-[0_0_30px_#FFFFFF,0_0_60px_#FFFFFF]"
                     style={{
                         transformOrigin: "center",
                         rotate: angle

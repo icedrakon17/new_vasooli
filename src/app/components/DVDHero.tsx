@@ -38,7 +38,7 @@ export default function DVDHero() {
     const logoScale = useTransform(scrollYProgress, [0.35, 0.40], [1, 2.5]);
     const logoGlow = useTransform(scrollYProgress, [0.35, 0.40], [
         "brightness(1) drop-shadow(0px 0px 0px rgba(204,255,0,0))",
-        "brightness(2) drop-shadow(0px 0px 80px rgba(204,255,0,1))"
+        "brightness(2) drop-shadow(0px 0px 80px     rgba(255, 199, 44, 0.8))"
     ]);
 
     // As the doors open, the logo flies through the camera
@@ -120,7 +120,7 @@ export default function DVDHero() {
                         </motion.h1>
                         <motion.p
                             style={{ opacity: sloganOpacity, y: sloganY }}
-                            className="text-[3vw] md:text-3xl text-[#ccff00] font-mono tracking-widest mt-6 drop-shadow-[0_0_25px_rgba(204,255,0,0.8)] uppercase text-center px-4"
+                            className="text-[3vw] md:text-3xl text-[#FF7200] font-mono tracking-widest mt-6 drop-shadow-[0_0_25px_rgba(255, 199, 44, 0.8)] uppercase text-center px-4"
                         >
                             THE PREMIER HUB FOR THE CAMPUS ECONOMY.
                         </motion.p>
@@ -193,7 +193,7 @@ export default function DVDHero() {
                 {/* ========================================================= */}
                 <div className="absolute inset-0 flex items-center justify-center z-40 pointer-events-none overflow-hidden">
                     <motion.div
-                        className="absolute w-[200vw] h-[4px] bg-[#ccff00] shadow-[0_0_80px_#ccff00,0_0_120px_#ccff00]"
+                        className="absolute w-[200vw] h-[4px] bg-white shadow-[0_0_80px_#ffffff,0_0_120px_#ffffff]"
                         style={{
                             scaleX: slashScaleX,
                             opacity: slashOpacity,
